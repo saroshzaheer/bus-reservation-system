@@ -2,6 +2,8 @@
 
 A full-stack bus booking app: a single-page web interface, a Flask REST API and a data engine written in C++.
 
+*ICT course project.*
+
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-REST%20API-000000?logo=flask&logoColor=white)
