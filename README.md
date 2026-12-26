@@ -1,64 +1,80 @@
-# Bus Reservation System
+# Raftaar: Bus Reservation System
 
-A full-stack bus reservation application that combines a Python Flask API layer with a C++ backend engine. The Flask app serves the frontend and exposes REST endpoints, while the C++ executable handles persistent data operations using text files.
+A full-stack bus booking app: a single-page web interface, a Flask REST API and a data engine written in C++.
 
-## Project structure
+![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-REST%20API-000000?logo=flask&logoColor=white)
 
-- `app.py` — Flask application and API bridge.
-- `main.cpp` — C++ backend engine for users, buses, trips, bookings, refunds, and admin operations.
-- `1.html` — single-page frontend served by Flask.
-- `output/` — data storage files for users, buses, routes, trips, bookings, cities, and refunds.
-- `tests/test_backend.py` — backend smoke test validating compile and signup flow.
+![Admin dashboard](docs/images/admin-dashboard.png)
 
 ## Features
 
-- User signup, login, password reset, and recovery
-- Admin dashboard for buses, routes, cities, trips, user management, and statistics
-- Search buses, view seats, book seats, and request refunds
-- Loyalty tracking and booking/refund history
-- Backend logic in C++ with Flask acting as the web layer
+**Passengers**
+- Sign up, log in and recover an account with security questions
+- Search trips by city and date, view the seat map and book seats
+- See booking history, request refunds and earn loyalty rewards
 
-## Setup
+**Admins**
+- Dashboard with revenue, fleet and booking totals
+- Manage users, buses, cities and trips
 
-1. Open a terminal in the project directory.
-2. Create and activate a Python virtual environment:
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
-3. Install Python dependencies:
-   ```bash
-   pip install flask flask-cors
-   ```
-4. Compile the C++ backend:
-   ```bash
-   g++ -std=c++17 -O2 -o output/main.exe main.cpp
-   ```
-5. Start the Flask server:
-   ```bash
-   python app.py
-   ```
-6. Open the web app:
-   ```text
-   http://127.0.0.1:5000
-   ```
+![Search page](docs/images/search.png)
 
-## Testing
+## How it works
 
-Run the backend smoke test:
+```text
+Browser (1.html)  ->  Flask API (app.py)  ->  C++ engine (main.cpp)  ->  text files (output/)
+```
+
+Flask runs the compiled C++ program once per request and passes its JSON reply back to the browser. The C++ engine holds the booking rules and reads and writes all of the data.
+
+## Run it
+
+You need Python 3 and `g++` with C++17 support.
+
+```bash
+git clone https://github.com/saroshzaheer/bus-reservation-system.git
+cd bus-reservation-system
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python app.py
+```
+
+Open <http://127.0.0.1:5000>. The C++ engine is compiled automatically on the first start.
+
+Demo accounts (made-up data):
+
+| Role | Username | Password |
+|---|---|---|
+| Admin | `admin` | `DemoAdmin1` |
+| User | `demo` | `Demo1234` |
+
+The sample trips have past dates. Add a new trip as admin to try a booking.
+
+## Tests
 
 ```bash
 python -m unittest -v tests.test_backend
 ```
 
-## Notes
+The tests compile the engine and run it in a temporary folder, so the demo data stays unchanged.
 
-- The backend binary must be present at `output/main.exe` for the Flask API to function correctly.
-- Data is stored in text files inside the `output/` folder.
-- Existing UI behavior is preserved while improving backend reliability.
+## Project structure
 
-## GitHub
+| Path | Purpose |
+|---|---|
+| `main.cpp` | C++ engine: users, trips, seats, bookings, refunds, admin actions |
+| `app.py` | Flask API and web server |
+| `1.html` | Single-page frontend |
+| `output/` | Text-file storage with demo data |
+| `tests/` | Backend tests |
 
-Remote repository:
+## Known limitations
 
-- `https://github.com/saroshzaheer/bus-reservation-system`
+This is a learning project, so run it on your own machine only:
+
+- Passwords are stored as plain text.
+- The admin API does not check who is calling it.
+- Text-file storage is not safe for many users writing at once.

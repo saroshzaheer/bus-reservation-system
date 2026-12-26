@@ -457,7 +457,10 @@ void saveTrips() {
     file.close();
 }
 void splitString(const string& str, char delimiter, string tokens[], int& count) {
-    stringstream ss(str);
+    // Data files may have Windows (CRLF) line endings; drop the trailing \r.
+    string clean = str;
+    if (!clean.empty() && clean.back() == '\r') clean.pop_back();
+    stringstream ss(clean);
     string token;
     count = 0;
     while (getline(ss, token, delimiter)) {
